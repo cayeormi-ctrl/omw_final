@@ -239,7 +239,13 @@ addEventListener('pointermove',e=>{ x=e.clientX; y=e.clientY; if(!c.classList.co
 addEventListener('pointerdown',()=>c.classList.add('down')); addEventListener('pointerup',()=>c.classList.remove('down'));
 document.addEventListener('mouseleave',()=>c.classList.remove('show'));
 // iframe(프로토타입) 위에서는 숨김
-document.addEventListener('mouseover',e=>{ if(e.target.tagName==='IFRAME') c.classList.remove('show'); });
+const hide=()=>{ c.classList.remove('show','hov','drag','down'); };
+document.addEventListener('mouseover',e=>{ if(e.target.tagName==='IFRAME') hide(); });
+document.addEventListener('pointerout',e=>{ if(!e.relatedTarget||e.relatedTarget.tagName==='IFRAME') hide(); });
+addEventListener('blur',hide);
+// 프로토타입 화면 근처에 오면 미리 숨김 (iframe 안으로 들어가면 위치를 받을 수 없음)
+addEventListener('pointermove',e=>{ const f=document.querySelector('.phone iframe'); if(!f) return; const r=f.getBoundingClientRect();
+  if(e.clientX>r.left-6&&e.clientX<r.right+6&&e.clientY>r.top-6&&e.clientY<r.bottom+6) hide(); },{passive:true});
 })();
 // ---- book ----
 (()=>{
